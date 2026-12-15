@@ -1,0 +1,24 @@
+name: CUTTING sync checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feature/m5stack-integration]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: node --check worker/src/index.js && node --check src/sync-api.js && node --check scripts/simulate-device.mjs
+      - run: npm test
+      - run: npm run build
+        env:
+          CUTTING_API_BASE: http://127.0.0.1:8787
