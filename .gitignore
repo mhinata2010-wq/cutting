@@ -14,3 +14,9 @@ dist/qa-map.html
 assets/characters/*.webp
 dist/assets/
 dist/characters.html
+
+# Local Cloudflare state and secrets
+.wrangler/
+.dev.vars*
+.env*
+worker/wrangler.local.toml
