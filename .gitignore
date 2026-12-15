@@ -9,3 +9,8 @@ dist/vendor/
 dist/*.js
 dist/*.css
 dist/qa-map.html
+
+# Generated lossless states are reproducible from the immutable PNG and authored expressions.
+assets/characters/*.webp
+dist/assets/
+dist/characters.html

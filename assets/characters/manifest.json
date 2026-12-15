@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "name": "こより",
+  "status": "original-design-proposal-awaiting-user-approval",
+  "dimensions": {
+    "width": 1254,
+    "height": 1254
+  },
+  "designSHA256": "4e6770159c96b57165ecf8594067cea418dd7dd22b78dac518279a2cb578a139",
+  "bodySHA256": "53e10fdca9c087a86bd20ecb2d74b560448f3d13aad617e613d169f2cafed8e4",
+  "format": "lossless-webp-rgba",
+  "faceInk": "#3b326f",
+  "states": {
+    "idle": {
+      "file": "idle.webp",
+      "label": "そっと寄り添う",
+      "sha256": "70a7492c85f39141e19760cb94cd3e97f39a80b8a9926187dafd0d92e9b7af74"
+    },
+    "greeting": {
+      "file": "greeting.webp",
+      "label": "おかえりなさい",
+      "sha256": "8aa67a69c43acd18d2be99aa65a9589501d307640c0b3f9a7de9971946a862aa"
+    },
+    "happy": {
+      "file": "happy.webp",
+      "label": "ありがとう、うれしいね",
+      "sha256": "25432329fdee1512ab0e3c81e401b3dc81e4638bf47995bbba339a399e5a5a49"
+    },
+    "discover": {
+      "file": "discover.webp",
+      "label": "地域の活動を見つけたよ",
+      "sha256": "47b1774e45b6bfd28623722417ad46bccd133871d995222887bf83f4ceb25592"
+    },
+    "thinking": {
+      "file": "thinking.webp",
+      "label": "ゆっくり確認中",
+      "sha256": "80b8589e49237b28ecb854b858eefababa7557efece10b951bc47ce76a7d7c1d"
+    },
+    "rest": {
+      "file": "rest.webp",
+      "label": "ひと休みしよう",
+      "sha256": "a28ade9d0cf418fee2301038b8c1ad6056d4d086226a5bb5f010c238899cf022"
+    },
+    "syncing": {
+      "file": "syncing.webp",
+      "label": "活動記録をつないでいるよ",
+      "sha256": "36f1bc39c35c938a530cb1a30a3fe76d312f0e1930de206e11af8d2759cd845b"
+    },
+    "error": {
+      "file": "error.webp",
+      "label": "通信を確認しよう。ゆっくりで大丈夫",
+      "sha256": "a059f95d1ec13812546a8c2f8549755f9dfc7865fb7f55edc35df263c39ca221"
+    }
+  }
+}

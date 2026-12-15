@@ -1,0 +1,50 @@
+[
+  {
+    "bodyFilter": "none",
+    "bodyOpacity": "1",
+    "ratio": 1,
+    "state": "idle"
+  },
+  {
+    "bodyFilter": "none",
+    "bodyOpacity": "1",
+    "ratio": 1,
+    "state": "greeting"
+  },
+  {
+    "bodyFilter": "none",
+    "bodyOpacity": "1",
+    "ratio": 1,
+    "state": "happy"
+  },
+  {
+    "bodyFilter": "none",
+    "bodyOpacity": "1",
+    "ratio": 1,
+    "state": "discover"
+  },
+  {
+    "bodyFilter": "none",
+    "bodyOpacity": "1",
+    "ratio": 1,
+    "state": "thinking"
+  },
+  {
+    "bodyFilter": "none",
+    "bodyOpacity": "1",
+    "ratio": 1,
+    "state": "rest"
+  },
+  {
+    "bodyFilter": "none",
+    "bodyOpacity": "1",
+    "ratio": 1,
+    "state": "syncing"
+  },
+  {
+    "bodyFilter": "none",
+    "bodyOpacity": "1",
+    "ratio": 1,
+    "state": "error"
+  }
+]

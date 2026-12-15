@@ -62,7 +62,13 @@ OpenFreeMap / OpenMapTiles / OpenStreetMapの帰属表示を維持していま�
 
 [設計ルール](specs/home-redesign.md)を参照してください。
 銀行アプリの参考画像は今回未添付のため、指示書の画面比率と色を基準に実装しています。
-キャラクター「くさまる」は今回作成したオリジナルSVGで、外部の銀行ロゴ・素材は使用していません。
+キャラクター「こより」はimage_genで独自制作した透過本体と、独自のSVG表情で構成しています。外部作品の画像やロゴは使用していません。
+
+[キャラクター設計](specs/characters/design.md) / [出典・制作・承認情報](assets/characters/LICENSE.md) / [今回の視覚検証](artifacts/characters/review.md)
+
+起動後 `http://127.0.0.1:4173/characters.html` で8状態、背景別、アニメーションを確認できます。現時点では独自制作の提案デザインで、ユーザー承認前です。
+
+`assets/characters/body.png`をマスターとして保持し、8状態のロスレスWebPは`npm run assets:characters`で再現可能に書き出します。生成済みWebPはローカルに保存し、Gitではマスター・表情ソース・SHAマニフェストを管理します。クリーンなチェックアウトでは`npm run build`または`npm test`が不足する素材を自動生成します。AI画像の再生成やAPIキーは不要です。
 
 ## 配信
 
