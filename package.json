@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "lint": "node --check src/app.js && node --check src/map.js && node --check src/model.js && node --check scripts/build.mjs && node --check src/character.js && node --check src/character-state.js && node --check src/character-design.js && node --check scripts/export-characters.mjs && node --check src/character-review.js && node --check scripts/ensure-characters.mjs",
+    "lint": "node --check src/app.js && node --check src/map.js && node --check src/model.js && node --check scripts/build.mjs && node --check src/character.js && node --check src/character-state.js && node --check src/character-design.js && node --check scripts/export-characters.mjs && node --check src/character-review.js && node --check scripts/ensure-characters.mjs && node --check src/adobe-fonts.js",
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build.mjs",
     "assets:characters": "node scripts/export-characters.mjs",

@@ -78,3 +78,10 @@ GitHub側にはCloudflare Pages / Workers / D1の既存設定がなかったた�
 今回の変更の本番デプロイは行っていません。従来の公開サイトは旧版のままです。
 
 [Issue #1](https://github.com/mhinata2010-wq/cutting/issues/1)に関連する、HOME改修と地図復旧のUI範囲です。
+
+## フォント
+
+ユーザー指定のAdobe Fontsキット`roa3ocb`を使用し、ゴシックMB101（CSS名`a-otf-gothic-mb101-pr6n`）をアプリとキャラクター確認画面へ適用しています。
+読み込み処理は`src/adobe-fonts.js`です。非同期で取得し、スクリプト読み込みの待機は3000ms。文字を非表示にするCSSは使わず、未読込・エラー時は日本語システムフォントで表示します。
+フォントファイルはAdobe Fontsから配信され、リポジトリには同梱していません。
+検証記録：`artifacts/fonts/checks.json`。7サイズ×3画面で`wf-active`と横方向のオーバーフローなしを確認しています。
