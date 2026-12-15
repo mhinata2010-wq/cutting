@@ -1,7 +1,74 @@
 # 草刈りネットワークス / CUTTING
 
-草刈りの活動記録と地域の助け合いをつなぐアプリケーション。
+草刈りの活動記録と、神山町の地域共助マップをつなぐモバイルUIプロトタイプです。
+前回の静的HTML実装を改修しています。フレームワークの移行は行っていません。
 
-開発要件は [Issue #1](https://github.com/mhinata2010-wq/cutting/issues/1) を参照してください。
+## 起動
 
-この初期コミットはREADMEのみです。実装はfeatureブランチとDraft PRでレビューします。
+Node.js 20以降を使用します。
+
+```sh
+npm ci
+npm run build
+npm run dev
+```
+
+http://127.0.0.1:4173/ を開いてください。初期画面はHOMEです。
+ソースを変更したときは `npm run build` でプレビュー用のdistを更新します。
+
+## 検証
+
+```sh
+npm run lint
+npm run test
+npm run build
+```
+
+`lint`はJavaScriptの構文検査、`test`はNode.js組み込みテストランナーです。
+既存のTypeScript/Playwright構成がないため、typecheckやPlaywright CLIを実行したとは報告しません。
+実ブラウザの操作確認は利用可能なブラウザツールを使用しています。
+結果とスクリーンショットは [visual-review.md](artifacts/visual-review.md) を参照してください。
+
+## 地図
+
+MapLibre GL JS 5.24.2をnpmから取得してdist/vendorへコピーします。
+外部CDNのJavaScriptに依存しません。地図表示のAPIキー・ユーザー登録は不要です。
+スタイルはOpenFreeMapの https://tiles.openfreemap.org/styles/liberty を使用します。
+OpenFreeMap / OpenMapTiles / OpenStreetMapの帰属表示を維持しています。
+
+- [OpenFreeMap公式Quick Start](https://openfreemap.org/quick_start/)
+- [OpenFreeMapの提供条件](https://openfreemap.org/)
+- [MapLibre公式ドキュメント](https://maplibre.org/maplibre-gl-js/docs/)
+
+募集は架空のデータで、位置は神山町の共有エリアの概略です。個人宅や活動軌跡は登録しません。
+検索は地域名・募集タイトル・カテゴリ・お礼を対象とするローカル検索です。住所ジオコーディングは追加していません。
+現在地の取得は専用ボタンを押した場合のみブラウザの許可を求めます。
+拒否しても神山町の地図と募集一覧を利用できます。位置情報をアプリに永続保存・他の利用者に公開しません。
+現在地へ地図を移動すると、その範囲のタイルが地図配信元から取得されます。
+地図には外部ネットワークとWebGLが必要です。読み込みに失敗しても募集一覧は利用でき、再試行できます。
+
+## 活動記録とデバイス
+
+初期状態は未登録・0件です。HOMEのM5Stackカードからデモ登録・デモ接続・デモ同期を試せます。
+2026年12月9日・12日・15日のサンプル3件（95分・950pt）をブラウザのlocalStorageに保存します。
+同じセッションIDの再同期は重複しません。日・週・月のグラフは保存した記録から集計します。
+動作選択で同期失敗と再試行を確認できます。オフライン時は同期を停止し、保存済み記録は閲覧できます。
+
+**実機、認証、クラウドAPI、Workers、D1の連携は未実装です。実機同期が完成したものではありません。**
+既存ファームウェアや活動判定ロジックは提供されておらず、変更していません。
+旧プロトタイプの`cutting-saved`（募集の保存）は引き継ぎます。旧版のハードコードされた活動実績は実データとして移行しません。
+
+## HOMEデザイン
+
+[設計ルール](specs/home-redesign.md)を参照してください。
+銀行アプリの参考画像は今回未添付のため、指示書の画面比率と色を基準に実装しています。
+キャラクター「くさまる」は今回作成したオリジナルSVGで、外部の銀行ロゴ・素材は使用していません。
+
+## 配信
+
+静的配信用の成果物は `npm run build` で生成する `dist/` です。
+既存のローカルSites設定 `.openai/hosting.json` は変更せず保持しています。
+GitHub側にはCloudflare Pages / Workers / D1の既存設定がなかったため、新たな本番設定・DNS・課金設定は追加していません。
+今回の変更の本番デプロイは行っていません。従来の公開サイトは旧版のままです。
+
+[Issue #1](https://github.com/mhinata2010-wq/cutting/issues/1)に関連する、HOME改修と地図復旧のUI範囲です。

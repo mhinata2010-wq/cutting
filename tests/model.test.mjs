@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {requests,initialFilters,filterRequests,mergeSessions,totals,demoSessions,activityBuckets} from '../src/model.js';
+test('missing or whitespace-only query returns all demo requests',()=>{assert.equal(filterRequests(requests,{...initialFilters(),query:'  '}).length,3)});
+test('search matches title, locality and category without geocoding',()=>{for(const query of ['神山','神領','農園','野菜'])assert.ok(filterRequests(requests,{...initialFilters(),query}).length>0);assert.equal(filterRequests(requests,{...initialFilters(),query:'該当しない地域'}).length,0)});
+test('area, beginner, reward and saved filters combine',()=>{const state={...initialFilters(),area:'神領',category:'野菜のお礼',saved:[1],filters:['保存済み','初心者歓迎','募集中']};assert.deepEqual(filterRequests(requests,state).map(r=>r.id),[1]);assert.equal(filterRequests(requests,{...state,saved:[]}).length,0)});
+test('closed recruitment is excluded by open-only filter',()=>{assert.equal(filterRequests(requests,{...initialFilters(),filters:['募集中']}).length,2);assert.equal(requests[2].status,'closed')});
+test('short walking distance excludes remote request',()=>assert.deepEqual(filterRequests(requests,{...initialFilters(),filters:['徒歩圏内']}).map(r=>r.id),[1,2]));
+test('sync retry is idempotent and never doubles contribution',()=>{const once=mergeSessions([],demoSessions()),twice=mergeSessions(once,demoSessions());assert.equal(twice.length,3);assert.deepEqual(totals(twice),{minutes:95,points:950,hours:1,remainder:35});assert.deepEqual(twice,once)});
+test('sync rejects invalid, excessive, non-demo or malformed data',()=>{for(const invalid of [{minutes:-1},{minutes:Infinity},{minutes:121},{source:'real'},{date:'bad'},{id:undefined}])assert.throws(()=>mergeSessions([],[{...demoSessions()[0],...invalid}]))});
+test('empty data has zero metrics rather than fabricated accomplishments',()=>assert.deepEqual(totals([]),{minutes:0,points:0,hours:0,remainder:0}));
+test('weekly buckets use saved data with Tokyo calendar boundaries',()=>{const weekly=activityBuckets(demoSessions(),'週別',new Date('2026-12-15T12:00:00+09:00'));assert.equal(weekly.length,7);assert.equal(weekly.reduce((s,b)=>s+b.minutes,0),95);assert.equal(weekly[6].minutes,25)});
+test('daily and monthly views compute different real aggregates',()=>{const now=new Date('2026-12-15T12:00:00+09:00');assert.equal(activityBuckets(demoSessions(),'日別',now).reduce((s,b)=>s+b.minutes,0),25);assert.equal(activityBuckets(demoSessions(),'月別',now).at(-1).minutes,95)});
