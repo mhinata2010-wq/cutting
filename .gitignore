@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+artifacts/before.html
+# Generated static output is built by npm; the existing local dist/index.html remains tracked.
+dist/vendor/
+dist/*.js
+dist/*.css
+dist/qa-map.html
