@@ -1,0 +1,163 @@
+[
+  {
+    "cards": [
+      {
+        "height": 173,
+        "photoHeight": 86.4140625,
+        "width": 173
+      },
+      {
+        "height": 173,
+        "photoHeight": 86.4140625,
+        "width": 173
+      },
+      {
+        "height": 173,
+        "photoHeight": 86.4140625,
+        "width": 173
+      }
+    ],
+    "columns": "173px 173px",
+    "height": 844,
+    "pageWidth": 390,
+    "width": 390
+  },
+  {
+    "cards": [
+      {
+        "height": 138,
+        "photoHeight": 51.4140625,
+        "width": 138
+      },
+      {
+        "height": 138,
+        "photoHeight": 51.4140625,
+        "width": 138
+      },
+      {
+        "height": 138,
+        "photoHeight": 51.4140625,
+        "width": 138
+      }
+    ],
+    "columns": "138px 138px",
+    "height": 568,
+    "pageWidth": 320,
+    "width": 320
+  },
+  {
+    "cards": [
+      {
+        "height": 151.3359375,
+        "photoHeight": 64.75,
+        "width": 151.3359375
+      },
+      {
+        "height": 151.3359375,
+        "photoHeight": 64.75,
+        "width": 151.3359375
+      },
+      {
+        "height": 151.3359375,
+        "photoHeight": 64.75,
+        "width": 151.3359375
+      }
+    ],
+    "columns": "151.328px 151.336px 151.328px",
+    "height": 900,
+    "pageWidth": 1440,
+    "width": 1440
+  },
+  {
+    "cards": [
+      {
+        "height": 165.5,
+        "photoHeight": 78.9140625,
+        "width": 165.5
+      },
+      {
+        "height": 165.5,
+        "photoHeight": 78.9140625,
+        "width": 165.5
+      },
+      {
+        "height": 165.5,
+        "photoHeight": 78.9140625,
+        "width": 165.5
+      }
+    ],
+    "columns": "165.5px 165.5px",
+    "height": 667,
+    "pageWidth": 375,
+    "width": 375
+  },
+  {
+    "cards": [
+      {
+        "height": 174.5,
+        "photoHeight": 87.9140625,
+        "width": 174.5
+      },
+      {
+        "height": 174.5,
+        "photoHeight": 87.9140625,
+        "width": 174.5
+      },
+      {
+        "height": 174.5,
+        "photoHeight": 87.9140625,
+        "width": 174.5
+      }
+    ],
+    "columns": "174.5px 174.5px",
+    "height": 852,
+    "pageWidth": 393,
+    "width": 393
+  },
+  {
+    "cards": [
+      {
+        "height": 193,
+        "photoHeight": 106.4140625,
+        "width": 193
+      },
+      {
+        "height": 193,
+        "photoHeight": 106.4140625,
+        "width": 193
+      },
+      {
+        "height": 193,
+        "photoHeight": 106.4140625,
+        "width": 193
+      }
+    ],
+    "columns": "193px 193px",
+    "height": 932,
+    "pageWidth": 430,
+    "width": 430
+  },
+  {
+    "cards": [
+      {
+        "height": 233,
+        "photoHeight": 146.4140625,
+        "width": 233
+      },
+      {
+        "height": 233,
+        "photoHeight": 146.4140625,
+        "width": 233
+      },
+      {
+        "height": 233,
+        "photoHeight": 146.4140625,
+        "width": 233
+      }
+    ],
+    "columns": "233px 233px",
+    "height": 1024,
+    "pageWidth": 768,
+    "width": 768
+  }
+]

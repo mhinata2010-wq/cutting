@@ -1,0 +1,32 @@
+{
+  "cards": [
+    {
+      "cardBottom": 981.578125,
+      "copyBottom": 980.578125,
+      "height": 310.578125,
+      "reward": "お礼：季節の野菜セット",
+      "rewardClipped": false,
+      "width": 173
+    },
+    {
+      "cardBottom": 981.578125,
+      "copyBottom": 980.578125,
+      "height": 310.578125,
+      "reward": "お礼：地域のみなさんからのありがとう",
+      "rewardClipped": false,
+      "width": 173
+    },
+    {
+      "cardBottom": 1304.15625,
+      "copyBottom": 1303.15625,
+      "height": 310.578125,
+      "reward": "お礼：旬の採れたて野菜",
+      "rewardClipped": false,
+      "width": 173
+    }
+  ],
+  "font": "32px",
+  "largeType": true,
+  "pageWidth": 390,
+  "width": 390
+}
